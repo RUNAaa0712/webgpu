@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ec">
+  <meta name="description" content="紺碧の狐をさまざまな角度から観察できる3Dビューア。">
+  <title>紺碧の狐｜3Dビューア</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/BufferGeometryUtils.js"}}</script>
+</head>
+<body>
+  <main class="layout">
+    <header class="masthead"><span class="brand"><span class="brand-mark" aria-hidden="true">✦</span> CHARACTER STUDIO</span><span class="edition">3D VIEWER</span></header>
+    <section class="viewer" aria-label="3Dモデル">
+      <div id="stage"></div>
+      <div class="loading" id="status" role="status">モデルを読み込み中…</div>
+      <button type="button" class="expand" id="expand" aria-label="全画面" title="全画面">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+      </button>
+      <p class="gesture"><span class="desktop-hint">ドラッグで回転 · スクロールで拡大</span><span class="touch-hint">スワイプで回転 · ピンチで拡大</span></p>
+    </section>
+    <aside class="panel" aria-label="表示設定">
+      <h1>紺碧の狐</h1>
+      <section class="controls">
+        <h2>見る角度</h2>
+        <div class="views" role="group" aria-label="カメラの向き">
+          <button type="button" data-view="front" aria-pressed="false">正面</button>
+          <button type="button" data-view="side" aria-pressed="false">側面</button>
+          <button type="button" data-view="back" aria-pressed="false">背面</button>
+        </div>
+      </section>
+      <section class="controls">
+        <h2>動き</h2>
+        <label class="toggle"><span>まばたき・揺れ</span><input id="motion" type="checkbox" role="switch" checked><span class="track" aria-hidden="true"></span></label>
+        <label class="toggle"><span>自動回転</span><input id="spin" type="checkbox" role="switch"><span class="track" aria-hidden="true"></span></label>
+      </section>
+      <button id="reset" class="reset" type="button"><span aria-hidden="true">↺</span> 表示をリセット</button>
+    </aside>
+  </main>
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>
