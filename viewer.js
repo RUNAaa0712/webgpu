@@ -52,10 +52,10 @@ async function start() {
   shadow.position.set(.11, .012, -.07);
   scene.add(shadow);
 
-  const character = createCharacter();
+  const character = await createCharacter();
   scene.add(character.root);
   const camera = new T.PerspectiveCamera(32, 1, .05, 70);
-  const focus = new T.Vector3(.086, 3.35, -.02);
+  const focus = new T.Vector3(.025, 3.35, 0);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = .12;
@@ -67,7 +67,7 @@ async function start() {
   controls.target.copy(focus);
 
   let transition = null;
-  let angle = .27;
+  let angle = 0;
   let fit = 13.9;
   let firstSize = true;
   function cameraAt(theta, distance, target, height) {
@@ -83,7 +83,7 @@ async function start() {
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
     if (firstSize) {
-      camera.position.copy(cameraAt(angle, fit, focus, .64));
+      camera.position.copy(cameraAt(angle, fit, focus, 0));
       firstSize = false;
     } else {
       const offset = camera.position.clone().sub(controls.target).multiplyScalar(fit / previousFit);
@@ -99,7 +99,7 @@ async function start() {
     angle = theta;
     const distance = refit ? fit : camera.position.distanceTo(controls.target);
     const target = refit ? focus : controls.target;
-    const height = refit ? .64 : camera.position.y - target.y;
+    const height = refit ? 0 : camera.position.y - target.y;
     const next = cameraAt(angle, Math.sqrt(Math.max(1, distance*distance-height*height)), target, height);
     transition = { from: camera.position.clone(), to: next, targetFrom: controls.target.clone(), targetTo: target.clone(), start: performance.now() };
     controls.autoRotate = false;
@@ -120,7 +120,7 @@ async function start() {
   });
   document.querySelector('#reset').addEventListener('click', () => {
     motion.checked = !reducedMotion.matches;
-    setView(.27, '', true);
+    setView(0, 'front', true);
   });
 
   renderer.domElement.addEventListener('keydown', event => {
