@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
-import { addDetails } from './figure-details.js';
+import { addDetails } from './hand-details.js';
 
-const directory = new URL('./model-v3/', import.meta.url);
+const directory = new URL('./model-v4/', import.meta.url);
 const movement = {
   pony: [0.040,0.068,1.5], curl: [0.018,0.027,1.72],
   tail: [0.059,0.115,1.28], sleeveL: [0.012,0.020,1.65], sleeveR: [0.013,0.022,1.73],

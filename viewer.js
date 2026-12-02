@@ -54,13 +54,13 @@ async function start() {
 
   const character = await createCharacter();
   scene.add(character.root);
-  const camera = new T.PerspectiveCamera(32, 1, .05, 70);
+  const camera = new T.PerspectiveCamera(11, 1, .1, 160);
   const focus = new T.Vector3(.025, 3.35, 0);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = .12;
-  controls.minDistance = 2.1;
-  controls.maxDistance = 24;
+  controls.minDistance = 6.1;
+  controls.maxDistance = 72;
   controls.minPolarAngle = .40;
   controls.maxPolarAngle = 1.81;
   controls.autoRotateSpeed = .85;
@@ -68,7 +68,7 @@ async function start() {
 
   let transition = null;
   let angle = 0;
-  let fit = 13.9;
+  let fit = 41.5;
   let firstSize = true;
   function cameraAt(theta, distance, target, height) {
     return new T.Vector3(Math.sin(theta)*distance, height, Math.cos(theta)*distance).add(target);
@@ -79,7 +79,7 @@ async function start() {
     if (!height || !width) return;
     const previousFit = fit;
     camera.aspect = width / height;
-    fit = Math.max(13.8, 7.4 / camera.aspect);
+    fit = Math.max(41.2, 22.1 / camera.aspect);
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
     if (firstSize) {
