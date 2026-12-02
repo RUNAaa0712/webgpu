@@ -107,7 +107,7 @@ async function start() {
     viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === key)));
   }
 
-  const angles = { front: 0, side: Math.PI / 2, back: Math.PI };
+  const angles = { front: 0, side: Math.PI / 2, back: Math.PI, opposite: -Math.PI / 2 };
   viewButtons.forEach(button => button.addEventListener('click', () => setView(angles[button.dataset.view], button.dataset.view)));
   controls.addEventListener('start', () => {
     transition = null;
