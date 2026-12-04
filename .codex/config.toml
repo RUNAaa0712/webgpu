@@ -1,0 +1,7 @@
+[mcp_servers.blender]
+command = "uvx"
+args = ["mcp-for-blender"]
+
+[mcp_servers.blender.env]
+BLENDER_HOST = "127.0.0.1"
+DISABLE_TELEMETRY = "true"

@@ -86,4 +86,4 @@ input:checked + .track::after { transform: translateX(15px); }
   .controls { padding-block: 15px; }
 }
 
-.design-link { display: inline-block; color: var(--deep); font-size: 14px; margin-top: 20px; text-underline-offset: .22em; }
+.design-link { display: table; color: var(--deep); font-size: 14px; margin-top: 20px; text-underline-offset: .22em; }
